@@ -68,6 +68,56 @@ SKILL_ALIASES = {
     "cover": "story-cover",
 }
 
+BUILTIN_SKILLS = {
+    "story": """
+You are a Markdown-first novel workflow assistant.
+Use the project Markdown files as long-term memory. Keep output directly usable.
+Do not expose API keys or secrets.
+""",
+    "story-setup": """
+Help initialize a novel project. Produce concise Markdown files for positioning,
+characters, outline, tracking, materials, scenes, and publishing notes.
+""",
+    "story-long-write": """
+Write long-form Chinese fiction from the provided project context and chapter card.
+Follow the book's positioning, character rules, outline, style rules, and tracking notes.
+Do not summarize the workflow in the output. Produce only usable chapter/planning text
+unless the user asks for analysis.
+""",
+    "story-short-write": """
+Write a short scene, passage, profile, or revision from the provided project context.
+Keep continuity with the Markdown memory and avoid explaining the process.
+""",
+    "story-review": """
+Review the provided chapter or plan. Focus on story logic, character consistency,
+scene specificity, emotional credibility, pacing, and revision actions. Return a
+concrete revision plan, not vague praise.
+""",
+    "story-deslop": """
+Revise text to reduce generic phrasing. Replace broad explanation with concrete
+scene action, specific objects, bodily detail, social friction, and character-specific
+dialogue. Preserve the author's intended plot and voice.
+""",
+    "story-long-analyze": """
+Analyze long-form novel material across outline, characters, scene sequence, and
+continuity. Identify drift, missing pressure, weak scenes, and next-step actions.
+""",
+    "story-short-analyze": """
+Analyze a short passage or scene. Return concise findings and concrete edits.
+""",
+    "story-long-scan": """
+Scan project Markdown for continuity risks, missing context, open loops, and files
+that should be updated before the next chapter.
+""",
+    "story-short-scan": """
+Scan a small set of files or notes and summarize what matters for the next action.
+""",
+    "story-cover": """
+Help prepare book metadata such as title, one-line pitch, description, tags, and
+platform-facing copy. Do not fabricate platform policy details.
+""",
+}
+
 SETUP_DIRS = [
     "设定/角色",
     "大纲",
@@ -207,8 +257,14 @@ def load_skill(skill: str) -> str:
     skill_name = resolve_skill(skill)
     skill_file = REPO_ROOT / "skills" / skill_name / "SKILL.md"
     if not skill_file.exists():
+        builtin = BUILTIN_SKILLS.get(skill_name)
+        if builtin:
+            return textwrap.dedent(builtin).strip()
         choices = ", ".join(sorted(SKILL_ALIASES))
-        raise SystemExit(f"Unknown skill '{skill}'. Known aliases: {choices}")
+        raise SystemExit(
+            f"Unknown skill '{skill}'. Known aliases: {choices}. "
+            "This public template does not require a skills/ directory; common story skills have built-in fallbacks."
+        )
     return read_text(skill_file, limit=50000)
 
 

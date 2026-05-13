@@ -241,3 +241,28 @@ key.txt
 
 真实 key 只放在本地未提交文件或环境变量中。
 
+## 11. 使用 DeepSeek 生成正文
+
+如果想直接在本地消耗 DeepSeek token，先复制配置模板：
+
+```powershell
+Copy-Item .env.story-runner.example key.txt
+```
+
+然后打开 `key.txt`，把 `DEEPSEEK_API_KEY` 改成自己的真实 key。不要提交 `key.txt`。
+
+写第 1 章示例：
+
+```powershell
+python scripts/deepseek-story-runner.py run long-write --provider deepseek-pro --project my-novel --include "设定/作品定位.md" --include "设定/角色.md" --include "大纲/总章纲.md" --include "追踪/写作卡_第01章.md" --prompt "根据项目上下文写第 1 章审阅稿" --out "正文/第01章_审阅稿.md"
+```
+
+审稿示例：
+
+```powershell
+python scripts/deepseek-story-runner.py run review --provider deepseek-flash --project my-novel --include "正文/第01章_审阅稿.md" --include "设定/文风规则.md" --prompt "审稿，指出跑偏、空泛、节奏、人物不一致的问题，并给出改稿计划" --out "追踪/审稿_第01章.md"
+```
+
+完整配置说明见：
+
+[configuration.md](configuration.md)

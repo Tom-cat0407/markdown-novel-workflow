@@ -77,6 +77,10 @@ flowchart TD
 
 [docs/quickstart.md](docs/quickstart.md)
 
+别人拿到仓库后的模型、API key、Claude Code / OpenClaw 配置方式见：
+
+[docs/configuration.md](docs/configuration.md)
+
 最短路径：
 
 ```powershell
@@ -110,6 +114,7 @@ python scripts/export-submission.py --src "my-novel\正文\第01章_审阅稿.md
 │  ├─ materials-and-scenes.md       # 材料检索与场景建立
 │  ├─ review-method.md              # 审稿方法
 │  ├─ publishing.md                 # 发布管理
+│  ├─ configuration.md              # API key、DeepSeek、Claude Code/OpenClaw 配置
 │  ├─ local-deepseek-runner.md      # 本地 DeepSeek 运行
 │  ├─ model-routing.md              # 模型分工
 │  └─ deepseek-v4-pro-runtime.md    # Runtime 分层说明
@@ -231,4 +236,3 @@ key.txt
 - [本地 DeepSeek Runner](docs/local-deepseek-runner.md)
 - [模型路由](docs/model-routing.md)
 - [DeepSeek V4 Pro Runtime](docs/deepseek-v4-pro-runtime.md)
-
