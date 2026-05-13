@@ -1,0 +1,41 @@
+# Secrets and local runtime files
+.env
+.env.*
+!.env.example
+!.env.*.example
+key.txt
+*.key
+*secret*
+*token*
+*apikey*
+*api_key*
+
+# Python/runtime
+__pycache__/
+*.pyc
+.cache/
+.tmp/
+temp/
+logs/
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Private novel drafts and generated manuscripts
+正文/*.md
+正文/*.txt
+发布/豆瓣/章节/*.txt
+发布包/通用/*.txt
+
+# Internal review reports that should stay private by default
+追踪/审稿*
+追踪/复审*
+追踪/*检测*
+参考资料/*检测*
+参考资料/原始*
+参考资料/未脱敏*
+场景/原始*
+场景/未脱敏*
